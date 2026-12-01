@@ -42,7 +42,7 @@ data class InteresUiState(
     val intentoEnvio: Boolean = false,
     val guardando: Boolean = false,
     val guardadoExitoso: Boolean = false,
-    /** Dólar observado (API externa mindicador.cl); null mientras no se haya podido consultar. */
+    /** Dólar observado (API externa indicadores.cl); null mientras no se haya podido consultar. */
     val tipoCambio: TipoCambio? = null,
     /** Programa o producto desde el que se abrió el formulario (ids de ms-contenidos). */
     val programaId: String? = null,

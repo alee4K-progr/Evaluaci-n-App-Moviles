@@ -117,16 +117,9 @@ data class CambiarEstadoRequestDto(val estado: String, val observacion: String?)
 /** Cuerpo de error del backend: {"error": "...", "mensaje": "..."}. */
 data class ErrorDto(val error: String? = null, val mensaje: String? = null)
 
-// ---- API externa: mindicador.cl (indicadores económicos de Chile) ----
+// ---- API externa: indicadores.cl (indicadores económicos de Chile) ----
 
-data class MindicadorDto(
-    val dolar: SerieIndicadorDto? = null,
-    val uf: SerieIndicadorDto? = null
-)
-
-data class SerieIndicadorDto(
-    val codigo: String? = null,
-    val nombre: String? = null,
+data class DolarObservadoDto(
     val fecha: String? = null,
     val valor: Double? = null
 )

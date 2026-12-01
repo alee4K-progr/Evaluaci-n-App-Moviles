@@ -8,6 +8,6 @@ class RedFactoryTest {
     @Test
     fun agrega_barra_final_a_la_url_base() {
         assertEquals("http://10.0.2.2:8080/", RedFactory.normalizar("http://10.0.2.2:8080"))
-        assertEquals("https://mindicador.cl/", RedFactory.normalizar("https://mindicador.cl/"))
+        assertEquals("https://indicadores.cl/", RedFactory.normalizar("https://indicadores.cl/"))
     }
 }

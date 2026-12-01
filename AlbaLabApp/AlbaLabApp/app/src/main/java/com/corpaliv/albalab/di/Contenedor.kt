@@ -36,7 +36,7 @@ class Contenedor(context: Context) {
     private val authApi by lazy { RedFactory.crear(BuildConfig.GATEWAY_BASE_URL, AuthApi::class.java, clienteGateway) }
     private val contenidosApi by lazy { RedFactory.crear(BuildConfig.GATEWAY_BASE_URL, ContenidosApi::class.java, clienteGateway) }
     private val vinculacionApi by lazy { RedFactory.crear(BuildConfig.GATEWAY_BASE_URL, VinculacionApi::class.java, clienteGateway) }
-    // API pública externa (mindicador.cl): cliente sin el interceptor del JWT.
+    // API pública externa (indicadores.cl): cliente sin el interceptor del JWT.
     private val indicadoresApi by lazy { RedFactory.crear(BuildConfig.INDICADORES_BASE_URL, IndicadoresApi::class.java) }
 
     val catalogoRepository by lazy { CatalogoRepository(contenidosApi, BuildConfig.GATEWAY_BASE_URL) }

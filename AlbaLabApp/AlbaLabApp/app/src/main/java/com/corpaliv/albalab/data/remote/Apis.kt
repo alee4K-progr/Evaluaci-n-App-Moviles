@@ -8,7 +8,7 @@ import com.corpaliv.albalab.data.remote.dto.HistorialDto
 import com.corpaliv.albalab.data.remote.dto.IndicadorDto
 import com.corpaliv.albalab.data.remote.dto.LoginRequestDto
 import com.corpaliv.albalab.data.remote.dto.LoginResponseDto
-import com.corpaliv.albalab.data.remote.dto.MindicadorDto
+import com.corpaliv.albalab.data.remote.dto.DolarObservadoDto
 import com.corpaliv.albalab.data.remote.dto.ProductoDto
 import com.corpaliv.albalab.data.remote.dto.ProgramaDto
 import com.corpaliv.albalab.data.remote.dto.SolicitudDto
@@ -81,6 +81,6 @@ interface VinculacionApi {
 
 /** API pública externa: indicadores económicos de Chile (dólar observado, UF...). */
 interface IndicadoresApi {
-    @GET("api")
-    suspend fun indicadoresDelDia(): MindicadorDto
+    @GET("api/v1/dolar.json")
+    suspend fun dolarObservado(): DolarObservadoDto
 }

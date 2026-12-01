@@ -8,7 +8,7 @@
 │  App Android │   solo en gestión)      │  /contenidos/**   ─▶ ms-contenidos  :9091  (MySQL albalab_contenidos)          │
 │ Compose+MVVM │ ───────────────────────▶│  /vinculacion/**  ─▶ ms-vinculacion :9092  (MySQL albalab_vinculacion)         │
 │  Room +      │ ◀───────────────────────└────────────────────────────────────────────────────────────────────────────────┘
-│  DataStore   │ ───── HTTPS GET /api ─────▶ mindicador.cl (API pública: dólar observado)
+│  DataStore   │ ───── HTTPS GET ─────▶ indicadores.cl (API pública: dólar observado)
 └──────────────┘
 ```
 
@@ -72,11 +72,10 @@ la app las agrega al final del mensaje (tope 1000 caracteres).
 Enumeraciones: `tipoColaboracion` (`DONACION`, `ALIANZA_RSE`, `VOLUNTARIADO`, `COMPRA`, `CAPACITACION`, `OTRO`) y
 `estado` (`RECIBIDA`, `EN_REVISION`, `CONTACTADO`, `CONCRETADO`, `DESCARTADO`). La app descarta elementos con valores desconocidos en vez de fallar.
 
-## API externa: mindicador.cl
+## API externa: indicadores.cl
 
-`GET https://mindicador.cl/api` → objeto con `dolar` y `uf` (cada uno con `valor` y `fecha`). La app usa
-`dolar.valor` (CLP por US$). Según la documentación pública de terceros, el servicio es gratuito y no requiere clave
-(no verificado directamente desde el entorno de desarrollo). Si cambia el formato o el servicio cae, la app no
+`GET https://indicadores.cl/api/v1/dolar.json` → objeto con `valor` y `fecha` en la raíz. La app usa
+`valor` (CLP por US$). El servicio es gratuito y no requiere clave. Si cambia el formato o el servicio cae, la app no
 muestra el equivalente y sigue funcionando.
 
 El login/registro de visitantes de la app sigue siendo **local** (Room); el JWT se usa solo para el equipo de vinculación.
