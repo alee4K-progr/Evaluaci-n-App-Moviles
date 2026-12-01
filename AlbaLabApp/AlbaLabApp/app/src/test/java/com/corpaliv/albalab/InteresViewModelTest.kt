@@ -2,8 +2,7 @@ package com.corpaliv.albalab
 
 import com.corpaliv.albalab.data.remote.IndicadoresApi
 import com.corpaliv.albalab.data.remote.dto.EstadoPublicoDto
-import com.corpaliv.albalab.data.remote.dto.MindicadorDto
-import com.corpaliv.albalab.data.remote.dto.SerieIndicadorDto
+import com.corpaliv.albalab.data.remote.dto.DolarObservadoDto
 import com.corpaliv.albalab.data.repository.IndicadoresEconomicosRepository
 import com.corpaliv.albalab.data.repository.InteresRepository
 import com.corpaliv.albalab.domain.model.TipoColaboracion
@@ -36,8 +35,8 @@ class InteresViewModelTest {
     private val preferencias = FakePreferencias()
     private var dolar: Double? = 1000.0
     private val indicadores = IndicadoresEconomicosRepository(object : IndicadoresApi {
-        override suspend fun indicadoresDelDia(): MindicadorDto =
-            dolar?.let { MindicadorDto(dolar = SerieIndicadorDto(valor = it, fecha = "2026-03-10")) }
+        override suspend fun dolarObservado(): DolarObservadoDto =
+            dolar?.let { DolarObservadoDto(valor = it, fecha = "2026-03-10") }
                 ?: throw IOException("sin red")
     })
 

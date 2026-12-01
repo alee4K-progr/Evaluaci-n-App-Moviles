@@ -14,8 +14,8 @@ import org.junit.Before
 import org.junit.Test
 
 /**
- * Usa respuestas simuladas con la estructura documentada públicamente de mindicador.cl
- * (objeto raíz con `dolar` y `uf`, cada uno con `valor` y `fecha`).
+ * Usa respuestas simuladas con la estructura documentada públicamente de indicadores.cl
+ * (objeto raíz con valor y fecha).
  */
 class IndicadoresEconomicosRepositoryTest {
 
@@ -42,24 +42,23 @@ class IndicadoresEconomicosRepositoryTest {
     @Test
     fun lee_el_dolar_observado() = runBlocking {
         responder(
-            """{"uf":{"codigo":"uf","valor":39000.5,"fecha":"2026-11-18T03:00:00.000Z"},
-                "dolar":{"codigo":"dolar","valor":945.5,"fecha":"2026-11-18T03:00:00.000Z"}}"""
+            """{"indicador":"dolar","valor":945.5,"fecha":"2026-11-18"}"""
         )
         val cambio = repo.dolarObservado()
         assertNotNull(cambio)
         assertEquals(945.5, cambio!!.clpPorDolar, 0.0001)
-        assertEquals("/api", servidor.takeRequest().path)
+        assertEquals("/api/v1/dolar.json", servidor.takeRequest().path)
     }
 
     @Test
-    fun respuesta_sin_dolar_devuelve_null() = runBlocking {
-        responder("""{"uf":{"valor":39000.5}}""")
+    fun respuesta_sin_valor_devuelve_null() = runBlocking {
+        responder("""{"indicador":"dolar"}""")
         assertNull(repo.dolarObservado())
     }
 
     @Test
     fun valor_cero_o_negativo_devuelve_null() = runBlocking {
-        responder("""{"dolar":{"valor":0}}""")
+        responder("""{"valor":0}""")
         assertNull(repo.dolarObservado())
     }
 

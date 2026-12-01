@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Por defecto solo se permite HTTPS (mindicador.cl y un backend desplegado con TLS).
+  Por defecto solo se permite HTTPS (indicadores.cl y un backend desplegado con TLS).
   Excepción para desarrollo: el api-gateway local (puerto 9090), accesible por HTTP desde el emulador
   (10.0.2.2) o por USB con `adb reverse` (localhost).
   Si pruebas con un celular físico por Wi-Fi, agrega aquí la IP de tu PC (ej. 192.168.1.50).

@@ -35,8 +35,8 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         buildConfigField("String", "GATEWAY_BASE_URL", "\"$gatewayUrl\"")
-        // API pública externa de indicadores económicos de Chile (dólar, UF).
-        buildConfigField("String", "INDICADORES_BASE_URL", "\"https://mindicador.cl/\"")
+        // API pública externa de indicadores económicos de Chile (dólar observado).
+        buildConfigField("String", "INDICADORES_BASE_URL", "\"https://indicadores.cl/\"")
     }
 
     signingConfigs {

@@ -246,7 +246,7 @@ private fun Formulario(
                 ayuda = "Entre $${Validadores.formatoMiles(Validadores.MONTO_MINIMO)} y " +
                     "$${Validadores.formatoMiles(Validadores.MONTO_MAXIMO)}" +
                     (estado.montoEnDolares?.let {
-                        " · ≈ US$ ${Conversion.formatoDolares(it)} (dólar observado, mindicador.cl)"
+                        " · ≈ US$ ${Conversion.formatoDolares(it)} (dólar observado, indicadores.cl)"
                     } ?: ""),
                 onPerderFoco = { vm.tocarCampo(CampoInteres.MONTO) }
             )
