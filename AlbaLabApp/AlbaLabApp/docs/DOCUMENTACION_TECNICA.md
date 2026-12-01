@@ -28,7 +28,7 @@ Restricción del caso: todo el contenido, cifras e historias son **ficticios**; 
 
 | Requisito | Implementación | Dónde |
 |---|---|---|
-| Consumo de APIs externas | Dólar observado desde *mindicador.cl* (equivalente en US$ de una donación) | `data/remote/IndicadoresApi`, `IndicadoresEconomicosRepository`, `domain/Conversion` |
+| Consumo de APIs externas | Dólar observado desde *indicadores.cl* (equivalente en US$ de una donación) | `data/remote/IndicadoresApi`, `IndicadoresEconomicosRepository`, `domain/Conversion` |
 | Microservicios propios Spring Boot | api-gateway + ms-admin + ms-contenidos + ms-vinculacion, JWT, MySQL, Docker, Maven con mirror | `backend/` |
 | Conexión app ↔ microservicios | Retrofit + Gson vía gateway; `Resultado` clasifica errores; interceptor JWT solo en llamadas de gestión | `data/remote`, `data/repository` |
 | CRUD desde la interfaz | Crear (formulario), leer (lista/detalle/estado), actualizar (cambio de estado) y eliminar solicitudes | `ui/screens/GestionScreens.kt`, `GestionViewModels.kt` |
@@ -42,7 +42,7 @@ Restricción del caso: todo el contenido, cifras e historias son **ficticios**; 
 ui/ (Compose)  ──▶  viewmodel/ (StateFlow)  ──▶  data/repository/  ──▶  data/local (Room v3, DataStore)
                                                                    └─▶  data/remote (Retrofit)
                                                                           ├─ AuthApi / ContenidosApi / VinculacionApi → api-gateway :9090
-                                                                          └─ IndicadoresApi                           → mindicador.cl
+                                                                          └─ IndicadoresApi                           → indicadores.cl
 domain/ (modelos, validadores, reglas de gestión, filtros, conversión)  ← pura, sin Android
 ```
 
@@ -79,7 +79,7 @@ Decisiones y desviaciones respecto del ejemplo del docente:
 | Aspecto | Estado |
 |---|---|
 | Claves de usuario | PBKDF2-HMAC-SHA256 + sal (120.000 iteraciones), solo local |
-| Transporte | HTTP en claro bloqueado salvo `10.0.2.2`/`localhost` (desarrollo); mindicador.cl por HTTPS |
+| Transporte | HTTP en claro bloqueado salvo `10.0.2.2`/`localhost` (desarrollo); indicadores.cl por HTTPS |
 | Firma del APK | Llave desechable; la pauta exige entregar `.jks` + `keystore.properties` en el repositorio, por lo que no sirve para publicar una app real |
 | Respaldo en la nube | Base local, DataStore y fotos excluidos |
 | Backend | JWT HS256 validado en gateway y en ms-vinculacion (rol); claves PBKDF2; secreto `SECRET` obligatorio; sin *rate limiting* en login ni en la consulta por código; datos sin cifrar en MySQL; HTTP sin TLS en local |
@@ -101,7 +101,7 @@ universo medido**; el 80 % se refiere a la lógica incluida, no a toda la app. L
 
 - Android compiló, generó el APK de depuración y pasó las 152 pruebas unitarias. JaCoCo registró 93,62 % de cobertura de instrucciones en la lógica medida.
 - En Windows, `test-all.bat` compiló el gateway y los tres microservicios. Pasaron las 53 pruebas.
-- Quedan pendientes el arranque con Docker y MySQL, las pruebas en dispositivo, la comprobación de la respuesta real de mindicador.cl y el APK de lanzamiento firmado. Para la firma, consulta `GENERAR_APK_RELEASE.md`.
+- Quedan pendientes el arranque con Docker y MySQL, las pruebas en dispositivo, la comprobación de la respuesta real de indicadores.cl y el APK de lanzamiento firmado. Para la firma, consulta `GENERAR_APK_RELEASE.md`.
 
 Lista de comprobación antes de entregar:
 

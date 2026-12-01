@@ -74,7 +74,7 @@ adb install -r app/build/outputs/apk/release/app-release.apk
 
 Con el backend corriendo (`backend/`, ver su README: `docker compose up -d --build`) comprueba en el APK instalado:
 1. *Programas* y *Productos* cargan desde ms-contenidos con sus imágenes (si apagas el backend, siguen mostrándose con el aviso de contenido local).
-2. *Colaborar ▸ Donación*: al escribir un monto aparece el equivalente en US$ (API externa mindicador.cl).
+2. *Colaborar ▸ Donación*: al escribir un monto aparece el equivalente en US$ (API externa indicadores.cl).
 3. Enviar el formulario muestra un código `AL-…`; en *Mis registros* aparece con su estado.
 4. *Perfil ▸ Acceso equipo de vinculación*: entra con `gestor@example.cl` / `Gestor123`, abre la solicitud, cámbiala a *En revisión* y comprueba que *Mis registros ▸ Actualizar estados* lo refleja.
 5. Con el backend apagado, la solicitud queda pendiente y se envía al volver a abrir *Mis registros* con el backend encendido.
